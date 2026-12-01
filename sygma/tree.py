@@ -32,7 +32,7 @@ class Tree(object):
                 try:
                     Chem.SanitizeMol(q)
                     products.append(q)
-                except:
+                except Exception:
                     pass # Ignore fragments that cannot be sanitized
         return products
 
@@ -110,6 +110,9 @@ class Tree(object):
         output_list = []
         n_parent_atoms = self.nodes[self.parentkey].mol.GetNumAtoms()
         for key in self.nodes:
+            if filter_small_fragments and self.nodes[key].n_original_atoms is None:
+                raise ValueError("n_original_atoms is unknown; run Scenario.run (or Tree.add_coordinates) first, "
+                                 "or use filter_small_fragments=False")
             if filter_small_fragments and float(self.nodes[key].n_original_atoms) <= 0.15 * n_parent_atoms:
                 continue
             pathway = "parent;" if key == self.parentkey else self.nodes[key].pathway
@@ -152,3 +155,4 @@ class Tree(object):
             mol.SetProp("Pathway", entry['SyGMa_pathway'][:-1])
             mol.SetProp("Score", str(entry['SyGMa_score']))
             sdf.write(mol)
+        sdf.flush()
