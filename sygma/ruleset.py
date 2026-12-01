@@ -9,9 +9,11 @@ phase2
     Phase 2 metabolism rules include severaly conjugation reaction,
     i.e. with glucuronyl, sulfate, methyl and acetyl
 """
-import pkg_resources
+import os
+
+_rules_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rules")
 
 ruleset = {
-    "phase1": pkg_resources.resource_filename('sygma', "rules/phase1.txt"),
-    "phase2": pkg_resources.resource_filename('sygma', "rules/phase2.txt"),
+    "phase1": os.path.join(_rules_dir, "phase1.txt"),
+    "phase2": os.path.join(_rules_dir, "phase2.txt"),
 }

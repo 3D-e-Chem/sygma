@@ -1,9 +1,8 @@
-import sygma
 import argparse
-try:
-    from StringIO import StringIO
-except ImportError:
-    from io import StringIO
+from io import StringIO
+
+import sygma
+import sygma.script
 
 
 def test_sygma_command_line1():
