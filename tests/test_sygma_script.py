@@ -30,3 +30,11 @@ def test_sygma_command_line2():
     out = StringIO()
     sygma.script.run_sygma(args, out)
     assert len(out.getvalue().split('$$$$\n')) == 4
+
+
+def test_sygma_invalid_smiles():
+    """An unparsable SMILES should give a clear error"""
+    import pytest
+    args = argparse.Namespace(phase1=1, phase2=0, parentmol='not_a_smiles', outputtype='smiles', loglevel='INFO')
+    with pytest.raises(ValueError):
+        sygma.script.run_sygma(args, StringIO())
