@@ -1,11 +1,10 @@
 name: sygma
 channels:
-  - rdkit
-  - defaults
-  - bioconda
-  - 3d-e-chem
+  - conda-forge
 dependencies:
+  - python
   - rdkit
-  - sphinx-argparse
-  - future
-  - sygma
+  - pytest
+  - pip
+  - pip:
+      - -e .

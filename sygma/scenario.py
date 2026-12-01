@@ -6,10 +6,11 @@ logger = logging.getLogger('sygma')
 
 def read_reaction_rules(filename):
     rules = []
-    for l in open(filename, "r"):
-        if l != "\n" and l[0] != "#":
-            smarts, probability, name = l.split("\t")[0:3]
-            rules.append(Rule(name, probability, smarts))
+    with open(filename, "r") as f:
+        for l in f:
+            if l.strip() and l[0] != "#":
+                smarts, probability, name = l.split("\t")[0:3]
+                rules.append(Rule(name, probability, smarts))
     return rules
 
 class Scenario(object):
@@ -60,5 +61,5 @@ class Rule(object):
 
     def __init__(self, rulename, probability, smarts):
         self.rulename = rulename
-        self.probability = probability
+        self.probability = float(probability)
         self.reaction = AllChem.ReactionFromSmarts(smarts)

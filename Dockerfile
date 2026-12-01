@@ -1,18 +1,12 @@
-FROM continuumio/miniconda
+FROM mambaorg/micromamba:latest
 
-MAINTAINER Lars Ridder <l.ridder@esciencecenter.nl>
-
-RUN /opt/conda/bin/conda install -y -q -c https://conda.anaconda.org/rdkit rdkit && \
-/opt/conda/bin/conda install -y nose && \
-/opt/conda/bin/conda clean -y -s -p -t -l -i
+USER root
+COPY . /sygma
+WORKDIR /sygma
+RUN micromamba install -y -n base -c conda-forge python rdkit pip && \
+    micromamba run -n base pip install . && \
+    micromamba clean -a -y
 
 ENV PATH /opt/conda/bin:$PATH
-
-ADD . /sygma
-
-WORKDIR /sygma
-RUN /opt/conda/bin/python setup.py install
-
 WORKDIR /
-
 ENTRYPOINT ["sygma"]

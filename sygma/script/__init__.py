@@ -1,6 +1,5 @@
 """SyGMa: Systematically Generating potential Metabolites"""
 
-from builtins import str
 import argparse
 import sygma
 import sys
@@ -18,6 +17,8 @@ def run_sygma(args, file=sys.stdout):
     ])
 
     parent = Chem.MolFromSmiles(args.parentmol)
+    if parent is None:
+        raise ValueError("Invalid SMILES for parent molecule: %r" % args.parentmol)
     metabolic_tree = scenario.run(parent)
     metabolic_tree.calc_scores()
     if args.outputtype == "sdf":
@@ -29,11 +30,12 @@ def run_sygma(args, file=sys.stdout):
 def get_sygma_parser():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--version', action='version', version='%(prog)s ' + sygma.__version__)
-    ap.add_argument('-o', '--outputtype', help="Molecule output type (default: %(default)s)", default="sdf", type=str)
+    ap.add_argument('-o', '--outputtype', help="Molecule output type (default: %(default)s)", default="sdf", type=str,
+                    choices=['sdf', 'smiles'])
     ap.add_argument('-1', '--phase1', help="Number of phase 1 cycles (default: %(default)s)", default=1, type=int)
     ap.add_argument('-2', '--phase2', help="Number of phase 2 cycles (default: %(default)s)", default=1, type=int)
     ap.add_argument('-l', '--loglevel', help="Set logging level (default: %(default)s)", default='info',
-                    choices=['debug', 'info', 'warn',' error'])
+                    choices=['debug', 'info', 'warn','error'])
     ap.add_argument('parentmol', help="Smiles string of parent molecule structure", type=str)
     return ap
 

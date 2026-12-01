@@ -7,8 +7,6 @@ SyGMa: combining expert knowledge and empirical scoring in the prediction of met
 ChemMedChem, 3(5), 821-832
 <http://onlinelibrary.wiley.com/doi/10.1002/cmdc.200700312/full>`_.
 
-.. image:: https://travis-ci.org/3D-e-Chem/sygma.svg?branch=master
-    :target: https://travis-ci.org/3D-e-Chem/sygma
 .. image:: https://api.codacy.com/project/badge/Grade/7f18ab1d1a80437f8e28ac1676c70519
     :target: https://www.codacy.com/app/3D-e-Chem/sygma?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=3D-e-Chem/sygma&amp;utm_campaign=Badge_Grade
 .. image:: https://api.codacy.com/project/badge/Coverage/7f18ab1d1a80437f8e28ac1676c70519
@@ -26,15 +24,13 @@ SyGMa requires RDKit with INCHI support
 
 Installation
 ------------
-* Install with Anaconda: ``conda install -c 3d-e-Chem -c rdkit sygma``
+* Requires Python >= 3.9. ``pip install sygma`` (RDKit is installed from PyPI as a dependency)
 
-OR
+OR, from a clone of this repository: ``pip install .``
 
-* Install RDKit following the instructions in http://www.rdkit.org/docs/Install.html
+OR create the conda environment: ``conda env create -f environment.yml``
 
-AND
-
-* ``pip install sygma`` OR, after downloading sygma, ``python setup.py install``
+Run the tests with ``pip install pytest`` followed by ``pytest tests``
 
 Example: generating metabolites of phenol
 -----------------------------------------
@@ -54,7 +50,7 @@ Example: generating metabolites of phenol
     metabolic_tree = scenario.run(parent)
     metabolic_tree.calc_scores()
 
-    print metabolic_tree.to_smiles()
+    print(metabolic_tree.to_smiles())
 
 
 Docker
