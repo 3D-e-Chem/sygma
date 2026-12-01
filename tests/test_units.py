@@ -34,3 +34,11 @@ def test_treenode_gen_coords():
 
     # test if additional coordinates are generated in gen_coords method
     assert conf.GetAtomPosition(6).x != 0.0
+
+
+def test_rule_probability_is_numeric():
+    """Rule probabilities must be floats so comparisons are numeric, not lexicographic"""
+    rules = sygma.scenario.read_reaction_rules(sygma.ruleset['phase1'])
+    assert len(rules) > 0
+    assert all(isinstance(r.probability, float) for r in rules)
+    assert sygma.Rule('a', '0.5', '[C:1]>>[C:1]').probability > sygma.Rule('b', '0.25', '[C:1]>>[C:1]').probability
